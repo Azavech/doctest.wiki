@@ -1,6 +1,10 @@
 ## Overview
 
 ```mermaid
+---
+config:
+  theme: forest
+---
 erDiagram
     folder ||--o{ comic : "holds"
     comic ||--o{ comic_tag : "tagged"
