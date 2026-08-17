@@ -5,7 +5,7 @@ erDiagram
     folder ||--o{ comic : "holds"
     comic ||--o{ comic_tag : "tagged"
     tag ||--o{ comic_tag : "applied"
-    comic ||--o{ ingestion_status : "imported as"
+    comic |o--o{ ingestion_status : "imported as"
 
     folder {
         id uuid
