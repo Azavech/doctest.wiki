@@ -249,7 +249,7 @@ erDiagram
 - **`folder_id` is not null** — every comic lives in a folder, the root one at minimum.
 - **No unique on `(folder_id, title)`** — many comics in one folder is the intended effect.
 
-### Publication precision
+### Publication date precision
 
 <table>
   <thead>
