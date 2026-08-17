@@ -2,7 +2,6 @@
 
 ```mermaid
 erDiagram
-    folder ||--o{ folder : "contains"
     folder ||--o{ comic : "holds"
     comic ||--o{ comic_tag : "tagged"
     tag ||--o{ comic_tag : "applied"
