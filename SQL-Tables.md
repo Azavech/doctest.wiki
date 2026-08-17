@@ -1,3 +1,14 @@
+## Overview
+
+```mermaid
+erDiagram
+    folder ||--o{ folder : "contains"
+    folder ||--o{ comic : "holds"
+    comic ||--o{ comic_tag : "tagged"
+    tag ||--o{ comic_tag : "applied"
+    comic ||--o{ ingestion_status : "imported as"
+```
+
 ## folder
 
 <table>
@@ -400,14 +411,3 @@ CHECKs that make an incoherent combination impossible:
     </tr>
   </tbody>
 </table>
-
-## Relationship
-
-```mermaid
-erDiagram
-    folder ||--o{ folder : "contains"
-    folder ||--o{ comic : "holds"
-    comic ||--o{ comic_tag : "tagged"
-    tag ||--o{ comic_tag : "applied"
-    comic ||--o{ ingestion_status : "imported as"
-```
