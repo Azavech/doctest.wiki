@@ -2,14 +2,20 @@
 
 ## users
 
-| Column | Type | Default | Constraints | Unique | Description |
-|---|---|---|---|---|---|
-| id | BIGSERIAL | `nextval` | PRIMARY KEY | yes | Surrogate key |
-| email | TEXT | — | NOT NULL | yes | Login identifier |
-| password_hash | TEXT | — | NOT NULL | no | Argon2id hash, never returned by the API |
-| display_name | TEXT | `NULL` | — | no | Name shown in the UI |
-| is_active | BOOLEAN | `TRUE` | NOT NULL | no | Soft-disable flag; false blocks login |
-| created_at | TIMESTAMPTZ | `now()` | NOT NULL | no | Row creation time |
+```mermaid
+block-beta
+  columns 6
+  h1["Column"] h2["Type"] h3["Default"] h4["Constraints"] h5["Unique"] h6["Description"]
+  a1["id"] a2["BIGSERIAL"] a3["nextval"] a4["PRIMARY KEY"] a5["yes"] a6["Surrogate key"]
+  b1["email"] b2["TEXT"] b3["—"] b4["NOT NULL"] b5["yes"] b6["Login identifier"]
+  c1["password_hash"] c2["TEXT"] c3["—"] c4["NOT NULL"] c5["no"] c6["Argon2id hash"]
+  d1["display_name"] d2["TEXT"] d3["NULL"] d4["—"] d5["no"] d6["Shown in the UI"]
+  e1["is_active"] e2["BOOLEAN"] e3["TRUE"] e4["NOT NULL"] e5["no"] e6["Soft-disable flag"]
+  f1["created_at"] f2["TIMESTAMPTZ"] f3["now()"] f4["NOT NULL"] f5["no"] f6["Row creation time"]
+
+  classDef head fill:#30363d,stroke:#8b949e,color:#e6edf3;
+  class h1,h2,h3,h4,h5,h6 head
+```
 
 ```sql
 CREATE TABLE users (
@@ -22,28 +28,22 @@ CREATE TABLE users (
 );
 ```
 
-```mermaid
-erDiagram
-    users {
-        id bigint PK "NOT NULL, nextval - surrogate key"
-        email text UK "NOT NULL - login identifier"
-        password_hash text "NOT NULL - Argon2id hash"
-        display_name text "NULL - shown in the UI"
-        is_active boolean "NOT NULL, default TRUE - soft-disable flag"
-        created_at timestamptz "NOT NULL, default now() - row creation time"
-    }
-```
-
 ## sessions
 
-| Column | Type | Default | Constraints | Unique | Description |
-|---|---|---|---|---|---|
-| id | UUID | — | PRIMARY KEY | yes | Session identifier |
-| user_id | BIGINT | — | NOT NULL, FK → `users(id)` ON DELETE CASCADE | no | Owning user |
-| token | TEXT | — | NOT NULL | yes | Opaque bearer token |
-| ip_address | INET | `NULL` | — | no | Client IP at session creation |
-| expires_at | TIMESTAMPTZ | — | NOT NULL | no | Hard expiry; checked on every request |
-| created_at | TIMESTAMPTZ | `now()` | NOT NULL | no | Row creation time |
+```mermaid
+block-beta
+  columns 6
+  h1["Column"] h2["Type"] h3["Default"] h4["Constraints"] h5["Unique"] h6["Description"]
+  a1["id"] a2["UUID"] a3["—"] a4["PRIMARY KEY"] a5["yes"] a6["Session identifier"]
+  b1["user_id"] b2["BIGINT"] b3["—"] b4["FK users(id) CASCADE"] b5["no"] b6["Owning user"]
+  c1["token"] c2["TEXT"] c3["—"] c4["NOT NULL"] c5["yes"] c6["Opaque bearer token"]
+  d1["ip_address"] d2["INET"] d3["NULL"] d4["—"] d5["no"] d6["Client IP at creation"]
+  e1["expires_at"] e2["TIMESTAMPTZ"] e3["—"] e4["NOT NULL"] e5["no"] e6["Hard expiry"]
+  f1["created_at"] f2["TIMESTAMPTZ"] f3["now()"] f4["NOT NULL"] f5["no"] f6["Row creation time"]
+
+  classDef head fill:#30363d,stroke:#8b949e,color:#e6edf3;
+  class h1,h2,h3,h4,h5,h6 head
+```
 
 ```sql
 CREATE TABLE sessions (
@@ -56,18 +56,9 @@ CREATE TABLE sessions (
 );
 ```
 
+## Relationship
+
 ```mermaid
 erDiagram
     users ||--o{ sessions : "has"
-    users {
-        id bigint PK "Surrogate key"
-    }
-    sessions {
-        id uuid PK "NOT NULL - session identifier"
-        user_id bigint FK "NOT NULL, cascades on delete - owning user"
-        token text UK "NOT NULL - opaque bearer token"
-        ip_address inet "NULL - client IP at creation"
-        expires_at timestamptz "NOT NULL - hard expiry"
-        created_at timestamptz "NOT NULL, default now() - row creation time"
-    }
 ```
