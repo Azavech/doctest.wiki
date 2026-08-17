@@ -9,59 +9,59 @@ erDiagram
     comic ||--o{ ingestion_status : "imported as"
 
     folder {
-        id uuid PK "gen_random_uuid()"
-        user_id uuid "no FK - separate database"
-        parent_id uuid FK "nullable - null = root folder"
+        id uuid
+        user_id uuid
+        parent_id uuid
         name text
-        creation_date timestamptz "now()"
-        modification_date timestamptz "now()"
-        deletion_date timestamptz "nullable"
+        creation_date timestamptz
+        modification_date timestamptz
+        deletion_date timestamptz
     }
 
     comic {
-        id uuid PK "gen_random_uuid()"
-        user_id uuid "no FK"
-        folder_id uuid FK "composite with user_id"
+        id uuid
+        user_id uuid
+        folder_id uuid
         title text
-        series text "nullable"
-        series_number numeric "nullable - numeric(6,2), fractional"
-        publication_year integer "nullable"
-        publication_month integer "nullable - CHECK 1-12"
-        publication_day integer "nullable - CHECK 1-31"
-        page_count integer "set at ingest"
-        current_page integer "nullable - reading progress"
-        creation_date timestamptz "now()"
-        modification_date timestamptz "now()"
-        deletion_date timestamptz "nullable"
+        series text
+        series_number numeric
+        publication_year integer
+        publication_month integer
+        publication_day integer
+        page_count integer
+        current_page integer
+        creation_date timestamptz
+        modification_date timestamptz
+        deletion_date timestamptz
     }
 
     tag {
-        id uuid PK "gen_random_uuid()"
-        user_id uuid "no FK"
-        name text UK "unique per user, live rows only"
-        creation_date timestamptz "now()"
-        modification_date timestamptz "now()"
-        deletion_date timestamptz "nullable"
+        id uuid
+        user_id uuid
+        name text
+        creation_date timestamptz
+        modification_date timestamptz
+        deletion_date timestamptz
     }
 
     comic_tag {
-        id uuid PK "gen_random_uuid()"
-        comic_id uuid FK "unique with tag_id, live rows only"
-        tag_id uuid FK "unique with comic_id, live rows only"
-        creation_date timestamptz "now()"
-        modification_date timestamptz "now()"
-        deletion_date timestamptz "nullable"
+        id uuid
+        comic_id uuid
+        tag_id uuid
+        creation_date timestamptz
+        modification_date timestamptz
+        deletion_date timestamptz
     }
 
     ingestion_status {
-        id uuid PK "gen_random_uuid()"
-        status text "pending, processing, completed, failed"
-        filename text "as uploaded"
-        comic_id uuid FK "nullable - null until the record exists"
-        completion_note text "nullable - failure detail"
-        creation_date timestamptz "now()"
-        modification_date timestamptz "now()"
-        deletion_date timestamptz "nullable"
+        id uuid
+        status text
+        filename text
+        comic_id uuid
+        completion_note text
+        creation_date timestamptz
+        modification_date timestamptz
+        deletion_date timestamptz
     }
 ```
 
