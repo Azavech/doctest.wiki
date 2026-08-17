@@ -1,8 +1,3 @@
-# yc-comics — schema
-
-Five tables: `folder`, `comic`, `tag`, `comic_tag`, `ingestion_status`.
-Five foreign keys, one of them composite and one self-referencing.
-
 ## folder
 
 <table>
