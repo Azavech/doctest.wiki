@@ -4,6 +4,8 @@
 ---
 config:
   theme: forest
+  themeVariables:
+    lineColor: '#8b949e'
 ---
 erDiagram
     folder ||--o{ comic : "holds"
