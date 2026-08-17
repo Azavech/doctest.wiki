@@ -25,12 +25,12 @@ CREATE TABLE users (
 ```mermaid
 erDiagram
     users {
-        id bigint PK "Surrogate key"
-        email text UK "Login identifier"
-        password_hash text "Argon2id hash"
-        display_name text "Shown in the UI"
-        is_active boolean "Default TRUE"
-        created_at timestamptz "Default now()"
+        id bigint PK "NOT NULL, nextval - surrogate key"
+        email text UK "NOT NULL - login identifier"
+        password_hash text "NOT NULL - Argon2id hash"
+        display_name text "NULL - shown in the UI"
+        is_active boolean "NOT NULL, default TRUE - soft-disable flag"
+        created_at timestamptz "NOT NULL, default now() - row creation time"
     }
 ```
 
@@ -63,11 +63,11 @@ erDiagram
         id bigint PK "Surrogate key"
     }
     sessions {
-        id uuid PK "Session identifier"
-        user_id bigint FK "Owning user, cascades on delete"
-        token text UK "Opaque bearer token"
-        ip_address inet "Client IP at creation"
-        expires_at timestamptz "Hard expiry"
-        created_at timestamptz "Default now()"
+        id uuid PK "NOT NULL - session identifier"
+        user_id bigint FK "NOT NULL, cascades on delete - owning user"
+        token text UK "NOT NULL - opaque bearer token"
+        ip_address inet "NULL - client IP at creation"
+        expires_at timestamptz "NOT NULL - hard expiry"
+        created_at timestamptz "NOT NULL, default now() - row creation time"
     }
 ```
