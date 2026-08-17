@@ -2,20 +2,68 @@
 
 ## users
 
-```mermaid
-block-beta
-  columns 6
-  h1["Column"] h2["Type"] h3["Default"] h4["Constraints"] h5["Unique"] h6["Description"]
-  a1["id"] a2["BIGSERIAL"] a3["nextval"] a4["PRIMARY KEY"] a5["yes"] a6["Surrogate key"]
-  b1["email"] b2["TEXT"] b3["—"] b4["NOT NULL"] b5["yes"] b6["Login identifier"]
-  c1["password_hash"] c2["TEXT"] c3["—"] c4["NOT NULL"] c5["no"] c6["Argon2id hash"]
-  d1["display_name"] d2["TEXT"] d3["NULL"] d4["—"] d5["no"] d6["Shown in the UI"]
-  e1["is_active"] e2["BOOLEAN"] e3["TRUE"] e4["NOT NULL"] e5["no"] e6["Soft-disable flag"]
-  f1["created_at"] f2["TIMESTAMPTZ"] f3["now()"] f4["NOT NULL"] f5["no"] f6["Row creation time"]
-
-  classDef head fill:#30363d,stroke:#8b949e,color:#e6edf3;
-  class h1,h2,h3,h4,h5,h6 head
-```
+<table>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Type</th>
+      <th>Default</th>
+      <th>Constraints</th>
+      <th align="center">Unique</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>id</code></td>
+      <td>BIGSERIAL</td>
+      <td><code>nextval</code></td>
+      <td>PRIMARY KEY</td>
+      <td align="center">yes</td>
+      <td>Surrogate key</td>
+    </tr>
+    <tr>
+      <td><code>email</code></td>
+      <td>TEXT</td>
+      <td>—</td>
+      <td>NOT NULL</td>
+      <td align="center">yes</td>
+      <td>Login identifier</td>
+    </tr>
+    <tr>
+      <td><code>password_hash</code></td>
+      <td>TEXT</td>
+      <td>—</td>
+      <td>NOT NULL</td>
+      <td align="center">no</td>
+      <td>Argon2id hash, never returned by the API</td>
+    </tr>
+    <tr>
+      <td><code>display_name</code></td>
+      <td>TEXT</td>
+      <td><code>NULL</code></td>
+      <td>—</td>
+      <td align="center">no</td>
+      <td>Name shown in the UI</td>
+    </tr>
+    <tr>
+      <td><code>is_active</code></td>
+      <td>BOOLEAN</td>
+      <td><code>TRUE</code></td>
+      <td>NOT NULL</td>
+      <td align="center">no</td>
+      <td>Soft-disable flag; false blocks login</td>
+    </tr>
+    <tr>
+      <td><code>created_at</code></td>
+      <td>TIMESTAMPTZ</td>
+      <td><code>now()</code></td>
+      <td>NOT NULL</td>
+      <td align="center">no</td>
+      <td>Row creation time</td>
+    </tr>
+  </tbody>
+</table>
 
 ```sql
 CREATE TABLE users (
@@ -30,20 +78,68 @@ CREATE TABLE users (
 
 ## sessions
 
-```mermaid
-block-beta
-  columns 6
-  h1["Column"] h2["Type"] h3["Default"] h4["Constraints"] h5["Unique"] h6["Description"]
-  a1["id"] a2["UUID"] a3["—"] a4["PRIMARY KEY"] a5["yes"] a6["Session identifier"]
-  b1["user_id"] b2["BIGINT"] b3["—"] b4["FK users(id) CASCADE"] b5["no"] b6["Owning user"]
-  c1["token"] c2["TEXT"] c3["—"] c4["NOT NULL"] c5["yes"] c6["Opaque bearer token"]
-  d1["ip_address"] d2["INET"] d3["NULL"] d4["—"] d5["no"] d6["Client IP at creation"]
-  e1["expires_at"] e2["TIMESTAMPTZ"] e3["—"] e4["NOT NULL"] e5["no"] e6["Hard expiry"]
-  f1["created_at"] f2["TIMESTAMPTZ"] f3["now()"] f4["NOT NULL"] f5["no"] f6["Row creation time"]
-
-  classDef head fill:#30363d,stroke:#8b949e,color:#e6edf3;
-  class h1,h2,h3,h4,h5,h6 head
-```
+<table>
+  <thead>
+    <tr>
+      <th>Column</th>
+      <th>Type</th>
+      <th>Default</th>
+      <th>Constraints</th>
+      <th align="center">Unique</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>id</code></td>
+      <td>UUID</td>
+      <td>—</td>
+      <td>PRIMARY KEY</td>
+      <td align="center">yes</td>
+      <td>Session identifier</td>
+    </tr>
+    <tr>
+      <td><code>user_id</code></td>
+      <td>BIGINT</td>
+      <td>—</td>
+      <td>NOT NULL, FK &rarr; <code>users(id)</code> ON DELETE CASCADE</td>
+      <td align="center">no</td>
+      <td>Owning user</td>
+    </tr>
+    <tr>
+      <td><code>token</code></td>
+      <td>TEXT</td>
+      <td>—</td>
+      <td>NOT NULL</td>
+      <td align="center">yes</td>
+      <td>Opaque bearer token</td>
+    </tr>
+    <tr>
+      <td><code>ip_address</code></td>
+      <td>INET</td>
+      <td><code>NULL</code></td>
+      <td>—</td>
+      <td align="center">no</td>
+      <td>Client IP at session creation</td>
+    </tr>
+    <tr>
+      <td><code>expires_at</code></td>
+      <td>TIMESTAMPTZ</td>
+      <td>—</td>
+      <td>NOT NULL</td>
+      <td align="center">no</td>
+      <td>Hard expiry; checked on every request</td>
+    </tr>
+    <tr>
+      <td><code>created_at</code></td>
+      <td>TIMESTAMPTZ</td>
+      <td><code>now()</code></td>
+      <td>NOT NULL</td>
+      <td align="center">no</td>
+      <td>Row creation time</td>
+    </tr>
+  </tbody>
+</table>
 
 ```sql
 CREATE TABLE sessions (
