@@ -7,6 +7,62 @@ erDiagram
     comic ||--o{ comic_tag : "tagged"
     tag ||--o{ comic_tag : "applied"
     comic ||--o{ ingestion_status : "imported as"
+
+    folder {
+        id uuid PK "gen_random_uuid()"
+        user_id uuid "no FK - separate database"
+        parent_id uuid FK "nullable - null = root folder"
+        name text
+        creation_date timestamptz "now()"
+        modification_date timestamptz "now()"
+        deletion_date timestamptz "nullable"
+    }
+
+    comic {
+        id uuid PK "gen_random_uuid()"
+        user_id uuid "no FK"
+        folder_id uuid FK "composite with user_id"
+        title text
+        series text "nullable"
+        series_number numeric "nullable - numeric(6,2), fractional"
+        publication_year integer "nullable"
+        publication_month integer "nullable - CHECK 1-12"
+        publication_day integer "nullable - CHECK 1-31"
+        page_count integer "set at ingest"
+        current_page integer "nullable - reading progress"
+        creation_date timestamptz "now()"
+        modification_date timestamptz "now()"
+        deletion_date timestamptz "nullable"
+    }
+
+    tag {
+        id uuid PK "gen_random_uuid()"
+        user_id uuid "no FK"
+        name text UK "unique per user, live rows only"
+        creation_date timestamptz "now()"
+        modification_date timestamptz "now()"
+        deletion_date timestamptz "nullable"
+    }
+
+    comic_tag {
+        id uuid PK "gen_random_uuid()"
+        comic_id uuid FK "unique with tag_id, live rows only"
+        tag_id uuid FK "unique with comic_id, live rows only"
+        creation_date timestamptz "now()"
+        modification_date timestamptz "now()"
+        deletion_date timestamptz "nullable"
+    }
+
+    ingestion_status {
+        id uuid PK "gen_random_uuid()"
+        status text "pending, processing, completed, failed"
+        filename text "as uploaded"
+        comic_id uuid FK "nullable - null until the record exists"
+        completion_note text "nullable - failure detail"
+        creation_date timestamptz "now()"
+        modification_date timestamptz "now()"
+        deletion_date timestamptz "nullable"
+    }
 ```
 
 ## folder
