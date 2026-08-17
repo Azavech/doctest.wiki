@@ -1,6 +1,10 @@
 ## Overview
 
 ```mermaid
+---
+config:
+  layout: elk
+---
 erDiagram
     folder ||--o{ folder : "contains"
     folder ||--o{ comic : "holds"
